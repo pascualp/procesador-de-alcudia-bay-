@@ -1,0 +1,5 @@
+{
+  "name": "extraer lineas de alcudia bay",
+  "description": "Upload Excel files to extract, visualize, and analyze data with AI.",
+  "requestFramePermissions": []
+}
