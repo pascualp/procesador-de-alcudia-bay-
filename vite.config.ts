@@ -8,7 +8,8 @@ export default defineConfig(({mode}) => {
   return {
     plugins: [react(), tailwindcss()],
     define: {
-      'process.env': env,
+      'process.env': JSON.stringify(env),
+      'global': 'window',
     },
     resolve: {
       alias: {
