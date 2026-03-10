@@ -58,8 +58,13 @@ export default function App() {
   const [findText, setFindText] = useState("");
   const [replaceText, setReplaceText] = useState("");
   const [rules, setRules] = useState<{find: string, replace: string}[]>(() => {
-    const saved = localStorage.getItem('excel_rules');
-    return saved ? JSON.parse(saved) : [];
+    try {
+      const saved = localStorage.getItem('excel_rules');
+      return saved ? JSON.parse(saved) : [];
+    } catch (e) {
+      console.error("Error loading rules from localStorage:", e);
+      return [];
+    }
   });
 
   const saveRules = (newRules: {find: string, replace: string}[]) => {
