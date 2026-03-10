@@ -597,13 +597,13 @@ export default function App() {
                 
                 <div className="relative border border-[#141414] shadow-2xl bg-[#F3F3F3] overflow-hidden group">
                   <div className="overflow-auto max-h-[600px] scrollbar-thin scrollbar-thumb-[#141414] scrollbar-track-transparent">
-                    <table className="w-full text-left border-collapse table-fixed bg-white">
+                    <table className="w-full text-left border-collapse table-auto bg-white">
                       <thead className="sticky top-0 z-30">
                         {/* Column Letters Row (Excel Style) */}
                         <tr className="bg-[#E6E6E6] text-[#444] h-8">
                           <th className="border border-[#CCC] w-12 bg-[#E6E6E6] sticky left-0 z-40"></th>
                           {activeSheet?.headers.map((_, i) => (
-                            <th key={i} className="border border-[#CCC] text-[10px] font-mono text-center min-w-[150px] font-normal">
+                            <th key={i} className="border border-[#CCC] text-[10px] font-mono text-center min-w-[100px] font-normal">
                               {String.fromCharCode(65 + (i % 26)) + (i >= 26 ? Math.floor(i / 26) : '')}
                             </th>
                           ))}
@@ -612,7 +612,7 @@ export default function App() {
                         <tr className="bg-[#F2F2F2] text-[#141414] h-10">
                           <th className="border border-[#CCC] w-12 text-center text-[10px] font-mono sticky left-0 z-40 bg-[#F2F2F2]">0</th>
                           {activeSheet?.headers.map((header, i) => (
-                            <th key={i} className="p-2 border border-[#CCC] text-xs font-bold truncate bg-[#F2F2F2]">
+                            <th key={i} className="p-2 border border-[#CCC] text-xs font-bold bg-[#F2F2F2] whitespace-nowrap">
                               {header || `Columna ${i + 1}`}
                             </th>
                           ))}
@@ -627,7 +627,7 @@ export default function App() {
                             {activeSheet.headers.map((_, colIndex) => (
                               <td 
                                 key={colIndex} 
-                                className="p-2 border border-[#CCC] text-xs font-sans truncate focus:bg-white focus:outline-2 focus:outline-[#217346] relative"
+                                className="p-2 border border-[#CCC] text-xs font-sans focus:bg-white focus:outline-2 focus:outline-[#217346] relative break-words min-w-[100px] max-w-[500px]"
                                 tabIndex={0}
                               >
                                 {row[colIndex] !== undefined ? String(row[colIndex]) : ''}
