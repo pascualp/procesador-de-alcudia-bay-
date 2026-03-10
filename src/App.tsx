@@ -57,6 +57,7 @@ export default function App() {
   const [isCopying, setIsCopying] = useState(false);
   const [findText, setFindText] = useState("");
   const [replaceText, setReplaceText] = useState("");
+  const [referenceName, setReferenceName] = useState("");
   const [rules, setRules] = useState<{find: string, replace: string}[]>(() => {
     try {
       const saved = localStorage.getItem('excel_rules');
@@ -205,6 +206,7 @@ export default function App() {
     saveRules(newRules);
     setFindText("");
     setReplaceText("");
+    setReferenceName("");
   };
 
   const handleRemoveRule = (index: number) => {
@@ -513,10 +515,19 @@ export default function App() {
                         <input 
                           type="text" 
                           value={findText}
-                          onChange={(e) => setFindText(e.target.value)}
+                          onChange={(e) => {
+                            setFindText(e.target.value);
+                            if (e.target.value === "") setReferenceName("");
+                          }}
                           placeholder="Ej: COD-123"
                           className="w-full p-3 border border-[#CCC] font-mono text-sm focus:outline-none focus:border-[#141414]"
                         />
+                        {referenceName && (
+                          <div className="bg-[#E9F1FD] border border-[#B8D4F2] p-3 text-sm font-sans text-[#141414]">
+                            <span className="font-bold text-[#217346] uppercase text-[10px] tracking-widest block mb-1">Referencia (Nombre)</span>
+                            {referenceName}
+                          </div>
+                        )}
                       </div>
                       <div className="space-y-2">
                         <label className="text-[10px] font-mono uppercase opacity-50">Nuevo Código</label>
@@ -627,8 +638,26 @@ export default function App() {
                             {activeSheet.headers.map((_, colIndex) => (
                               <td 
                                 key={colIndex} 
-                                className="p-2 border border-[#CCC] text-xs font-sans focus:bg-white focus:outline-2 focus:outline-[#217346] relative break-words min-w-[100px] max-w-[500px]"
+                                onClick={() => {
+                                  if (row[colIndex] !== undefined) {
+                                    setFindText(String(row[colIndex]).trim());
+                                    
+                                    // Set reference name based on column
+                                    let refName = "";
+                                    if (colIndex === 0 && row[2] !== undefined) { // Col 1 (A) -> Col 3 (C)
+                                      refName = String(row[2]).trim();
+                                    } else if (colIndex === 8 && row[11] !== undefined) { // Col 9 (I) -> Col 12 (L)
+                                      refName = String(row[11]).trim();
+                                    }
+                                    setReferenceName(refName);
+
+                                    // Scroll to the rule manager
+                                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                                  }
+                                }}
+                                className="p-2 border border-[#CCC] text-xs font-sans focus:bg-white focus:outline-2 focus:outline-[#217346] relative break-words min-w-[100px] max-w-[500px] cursor-pointer hover:bg-[#D4E4F7]"
                                 tabIndex={0}
+                                title="Clic para añadir al diccionario"
                               >
                                 {row[colIndex] !== undefined ? String(row[colIndex]) : ''}
                               </td>
